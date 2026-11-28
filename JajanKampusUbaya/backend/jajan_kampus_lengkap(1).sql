@@ -1,3 +1,5 @@
+USE jajan_kampus_ubaya;
+
 -- Pilih jajan_kampus_ubaya sebelum Import. Harga dan nama gerai adalah contoh.
 CREATE TABLE kuliner (
     id INT NOT NULL AUTO_INCREMENT,
@@ -38,3 +40,24 @@ VALUES
      'Air mineral dalam botol.', 'Kantin Utama (lokasi latihan)', NULL, NULL),
     (10, 'Pisang Goreng', 'Kedai Sore', 'Camilan', 10000, 0,
      'Pisang goreng hangat.', 'Kedai Sore (lokasi latihan)', NULL, NULL);
+
+-- Tujuh menu Kantin Kluwih dan Kantin Center Ubaya.
+INSERT INTO kuliner (
+    nama_menu, nama_tempat, kategori, harga, bisa_bungkus,
+    deskripsi, alamat, latitude, longitude
+)
+VALUES
+    ('Katsu Curry Rice', 'Bento Kakak-Adik', 'Makanan', 19000, 1,
+     'Nasi dengan katsu dan saus kari.', 'Kantin Kluwih Ubaya', -7.321628, 112.768222),
+    ('Spaghetti', 'Sego Njamoer', 'Makanan', 16000, 1,
+     'Spaghetti dengan pilihan varian.', 'Kantin Kluwih Ubaya', -7.321628, 112.768222),
+    ('Chicken Crispy', 'Harvest Chicken', 'Makanan', 19000, 1,
+     'Ayam goreng tepung renyah.', 'Kantin Kluwih Ubaya', -7.321628, 112.768222),
+    ('Fillet', 'Kuliner Bu Neli', 'Makanan', 14000, 1,
+     'Menu fillet dari Kuliner Bu Neli.', 'Kantin Center Ubaya', -7.319107, 112.769134),
+    ('4T', 'Hartono', 'Makanan', 13500, 1,
+     'Menu 4T dari Hartono.', 'Kantin Center Ubaya', -7.319107, 112.769134),
+    ('Nasi Bakar', 'Hartono', 'Makanan', 18000, 1,
+     'Nasi bakar dari Hartono.', 'Kantin Center Ubaya', -7.319107, 112.769134),
+    ('Jamur Crispy + Ayam', 'Jamoer', 'Makanan', 17000, 1,
+     'Jamur crispy dengan ayam.', 'Kantin Center Ubaya', -7.319107, 112.769134);
