@@ -4,10 +4,9 @@ import android.content.Intent
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.ubayadev.jajankampus.Kuliner
+import com.ubayadev.jajankampus.data.Kuliner
 import com.ubayadev.jajankampus.R
 import com.ubayadev.jajankampus.ui.DetailKulinerActivity
-import com.ubayadev.jajankampus.data.Kuliner
 import com.ubayadev.jajankampus.databinding.ItemKulinerBinding
 
 class KulinerAdapter(private val daftar: List<Kuliner>) :

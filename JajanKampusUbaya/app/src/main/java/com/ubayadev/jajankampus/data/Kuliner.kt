@@ -1,5 +1,7 @@
-package com.ubayadev.jajankampus
+package com.ubayadev.jajankampus.data
+
 import com.google.gson.annotations.SerializedName
+
 data class Kuliner(val id: Int,
                    @SerializedName("nama_menu") val namaMenu: String,
                    @SerializedName("nama_tempat") val namaTempat: String,
