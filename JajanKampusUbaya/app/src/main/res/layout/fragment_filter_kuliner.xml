@@ -17,18 +17,9 @@
             android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
             android:textColor="?attr/colorOnSurface" />
 
-        <TextView
-            android:id="@+id/txt_petunjuk_latihan"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
-            android:textColor="?attr/colorOnSurfaceVariant"
-            android:text="@string/filter_latihan" />
-
         <EditText
             android:id="@+id/input_kata_kunci"
-            android:enabled="false"
+            android:enabled="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -66,21 +57,21 @@
 
             <RadioButton
                 android:id="@+id/radio_semua"
-                android:enabled="false"
+                android:enabled="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/semua" />
 
             <RadioButton
                 android:id="@+id/radio_sampai_15000"
-                android:enabled="false"
+                android:enabled="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/sampai_15000" />
 
             <RadioButton
                 android:id="@+id/radio_di_atas_15000"
-                android:enabled="false"
+                android:enabled="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/di_atas_15000" />
@@ -89,7 +80,7 @@
 
         <CheckBox
             android:id="@+id/check_bungkus"
-            android:enabled="false"
+            android:enabled="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
