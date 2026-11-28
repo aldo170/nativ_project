@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="jajan_primary">#8C351A</color>
+    <color name="jajan_on_primary">#FFFFFF</color>
+    <color name="jajan_surface">#FFFAF3</color>
+    <color name="jajan_on_surface">#281D17</color>
+    <color name="jajan_secondary">#3E5F45</color>
+    <color name="jajan_muted">#63544D</color>
+    <color name="jajan_card">#FFFFFF</color>
+    <color name="jajan_outline">#DBCABD</color>
 </resources>
