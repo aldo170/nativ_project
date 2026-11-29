@@ -25,6 +25,10 @@ class FilterKulinerFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val utama = requireActivity() as MainActivity
+        binding.btnKembali.setOnClickListener {
+            requireActivity().onBackPressedDispatcher.onBackPressed()
+        }
+        binding.btnKembali.setOnClickListener { requireActivity().finish() }
         val kategori = resources.getStringArray(R.array.kategori_kuliner)
         val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, kategori)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
