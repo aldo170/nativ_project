@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import android.widget.ArrayAdapter
 import com.ubayadev.jajankampus.R
 import androidx.fragment.app.Fragment
-import com.example.jajankampusubaya.MainActivity
 import com.ubayadev.jajankampus.databinding.FragmentFilterKulinerBinding
 
 class FilterKulinerFragment : Fragment() {
@@ -28,7 +27,6 @@ class FilterKulinerFragment : Fragment() {
         binding.btnKembali.setOnClickListener {
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
-        binding.btnKembali.setOnClickListener { requireActivity().finish() }
         val kategori = resources.getStringArray(R.array.kategori_kuliner)
         val adapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, kategori)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)

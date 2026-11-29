@@ -4,6 +4,7 @@
     <string name="mulai">Lihat menu</string>
     <string name="daftar_kuliner">Menu kampus</string>
     <string name="filter">Filter</string>
+    <string name="kembali">Kembali</string>
     <string name="detail_kuliner">Detail menu</string>
     <string name="cari_menu_atau_tempat">Cari menu atau tempat</string>
     <string name="kategori">Kategori</string>
@@ -28,14 +29,14 @@
     <string name="judul_sampul">JajanKampus</string>
     <string name="ajakan">Cari makan sesuai uang saku dan waktu istirahatmu.</string>
     <string name="data_latihan">Nama gerai, harga, dan menu pada versi latihan ini adalah contoh.</string>
-    <string name="kredit">Foto ilustrasi · D.W. Fisher-Freberg · CC BY-SA 3.0</string>
-    <string name="foto">Ayam penyet dengan sambal dan lalapan</string>
     <string name="harga_menu">Rp%1$,d</string>
-    <string name="ringkasan_menu">Kategori: %1$s · Harga: %2$s · Jumlah menu: %3$d</string>
+    <string name="ringkasan_menu">Kategori: %1$s · Jumlah menu: %2$d</string>
     <string name="makan_di_tempat">Makan di tempat</string>
     <string name="hasil_kosong">Tidak ada menu yang cocok dengan filter ini.</string>
-    <string name="filter_latihan">Pilih kategori dan rentang harga, lalu tekan Terapkan.</string>
-    <string name="lokasi_latihan">Koordinat gerai belum tersedia. Peta akan mencari Universitas Surabaya.</string>
+    <string name="filter_latihan">Saat ini hanya filter kategori yang aktif. Kata kunci, harga, dan bungkus masih dikerjakan.</string>
+    <string name="lokasi_latihan">Koordinat gerai belum dikonfirmasi. Peta akan mencari Universitas Surabaya.</string>
+    <string name="lokasi_gerai_tersedia">Koordinat gerai tersedia. Peta akan membuka pin lokasi gerai.</string>
+    <string name="ilustrasi_menu">Ilustrasi piring dan alat makan</string>
     <string name="tanpa_peta">Aplikasi peta belum tersedia di perangkat ini.</string>
 
     <string-array name="kategori_kuliner">
