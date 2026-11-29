@@ -28,6 +28,8 @@
         <EditText
             android:id="@+id/input_kata_kunci"
             android:enabled="true"
+            android:minHeight="48dp"
+            android:importantForAutofill="no"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
