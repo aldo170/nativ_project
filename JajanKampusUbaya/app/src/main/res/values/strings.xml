@@ -4,6 +4,7 @@
     <string name="mulai">Lihat menu</string>
     <string name="daftar_kuliner">Menu kampus</string>
     <string name="filter">Filter</string>
+    <string name="deskripsi_filter">Temukan menu kuliner kampus sesuai kategori, rentang harga, dan preferensi makanan.</string>
     <string name="kembali">Kembali</string>
     <string name="detail_kuliner">Detail menu</string>
     <string name="cari_menu_atau_tempat">Cari menu atau tempat</string>
