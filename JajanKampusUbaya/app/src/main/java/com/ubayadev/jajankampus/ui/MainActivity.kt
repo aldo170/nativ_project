@@ -22,13 +22,13 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (savedInstanceState == null) {
+            getSharedPreferences(packageName, Context.MODE_PRIVATE).edit().clear().apply()
             supportFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container, DaftarKulinerFragment())
                 .commit()
         }
 
         binding.btnBeranda.setOnClickListener {
-            startActivity(Intent(this, WelcomeActivity::class.java))
             finish()
         }
 

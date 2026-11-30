@@ -1,5 +1,6 @@
 package com.ubayadev.jajankampus.ui
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -22,6 +23,7 @@ import org.json.JSONException
 import org.json.JSONObject
 
 class DaftarKulinerFragment : Fragment() {
+
     private lateinit var binding: FragmentDaftarKulinerBinding
 
     private val gson = Gson()
@@ -39,32 +41,51 @@ class DaftarKulinerFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
         binding.rvKuliner.layoutManager = LinearLayoutManager(requireContext())
 
-        binding.btnFilter.setOnClickListener { (requireActivity() as MainActivity).bukaFilter() }
+        binding.btnFilter.setOnClickListener {
+            (requireActivity() as MainActivity).bukaFilter()
+        }
 
         val antreanView = Volley.newRequestQueue(requireContext())
         antrean = antreanView
-        binding.btnCobaLagi.setOnClickListener { muatDaftar(binding, antreanView) }
+
+        binding.btnCobaLagi.setOnClickListener {
+            muatDaftar(binding, antreanView)
+        }
         muatDaftar(binding, antreanView)
     }
 
-    private fun muatDaftar(binding: FragmentDaftarKulinerBinding, antreanView: RequestQueue) {
+    private fun muatDaftar(
+        binding: FragmentDaftarKulinerBinding,
+        antreanView: RequestQueue
+    ) {
         permintaanAktif?.cancel()
+
         binding.progressMemuat.visibility = View.VISIBLE
         binding.txtStatus.visibility = View.VISIBLE
         binding.txtStatus.setText(R.string.status_memuat_daftar)
         binding.btnCobaLagi.visibility = View.GONE
         binding.rvKuliner.visibility = View.GONE
-
         binding.txtRingkasan.visibility = View.GONE
-        val indeks = (requireActivity() as MainActivity).indeksKategori()
+
+        val utama = requireActivity() as MainActivity
+        val prefs = utama.getSharedPreferences(utama.packageName, Context.MODE_PRIVATE)
+        val indeks = utama.indeksKategori()
         val kategori = resources.getStringArray(R.array.kategori_kuliner)[indeks]
+        val kataKunci = prefs.getString("kata_kunci", "") ?: ""
+        val harga = prefs.getString("filter_harga", "semua") ?: "semua"
+        val hanyaBungkus = prefs.getBoolean("filter_bungkus", false)
+
         val metode = if (indeks == 0) Request.Method.GET else Request.Method.POST
+
         val permintaan = object : StringRequest(
             metode,
             URL_API,
-            { respons -> bacaRespons(binding, respons, kategori, indeks == 0) },
+            { respons ->
+                bacaRespons(binding, respons, kategori, kataKunci, harga, hanyaBungkus)
+            },
             { error ->
                 Log.e(TAG, "Permintaan daftar gagal", error)
                 tampilkanGagal(binding, getString(R.string.status_gagal_koneksi))
@@ -74,6 +95,7 @@ class DaftarKulinerFragment : Fragment() {
                 return hashMapOf("kategori" to kategori)
             }
         }
+
         permintaanAktif = permintaan
         antreanView.add(permintaan)
     }
@@ -82,27 +104,57 @@ class DaftarKulinerFragment : Fragment() {
         binding: FragmentDaftarKulinerBinding,
         respons: String,
         kategori: String,
-        semuaKategori: Boolean
+        kataKunci: String,
+        harga: String,
+        hanyaBungkus: Boolean
     ) {
         try {
             val json = JSONObject(respons)
+
             if (json.getString("result") != "SUCCESS") {
-                val pesan = json.getString("message")
-                tampilkanGagal(binding, pesan)
+                tampilkanGagal(binding, json.getString("message"))
                 return
             }
 
             val tipeDaftar = object : TypeToken<List<Kuliner>>() {}.type
-            val daftar: List<Kuliner> = gson.fromJson(json.getJSONArray("data").toString(), tipeDaftar)
-            val adaMenu = daftar.isNotEmpty()
+            val daftar: List<Kuliner> = gson.fromJson(
+                json.getJSONArray("data").toString(),
+                tipeDaftar
+            )
+
+            val kunci = kataKunci.trim()
+            val hasil = ArrayList<Kuliner>()
+            for (menu in daftar) {
+                val sesuaiKata = kunci.isEmpty() ||
+                        menu.namaMenu.contains(kunci, ignoreCase = true) ||
+                        menu.namaTempat.contains(kunci, ignoreCase = true)
+                val sesuaiHarga = when (harga) {
+                    "sampai" -> menu.harga <= BATAS_HARGA
+                    "atas" -> menu.harga > BATAS_HARGA
+                    else -> true
+                }
+                val sesuaiBungkus = !hanyaBungkus || menu.bisaBungkus
+                if (sesuaiKata && sesuaiHarga && sesuaiBungkus) hasil.add(menu)
+            }
+
+            val adaMenu = hasil.isNotEmpty()
 
             binding.progressMemuat.visibility = View.GONE
-            binding.rvKuliner.adapter = KulinerAdapter(daftar)
+            binding.rvKuliner.adapter = KulinerAdapter(hasil)
             binding.rvKuliner.visibility = if (adaMenu) View.VISIBLE else View.GONE
-            binding.txtRingkasan.text = getString(R.string.ringkasan_menu, kategori, daftar.size)
+
+            binding.txtRingkasan.text = getString(
+                R.string.ringkasan_menu,
+                kategori,
+                hasil.size
+            )
             binding.txtRingkasan.visibility = View.VISIBLE
-            binding.txtStatus.setText(if (semuaKategori) R.string.status_daftar_kosong else R.string.hasil_kosong)
+
+            binding.txtStatus.setText(
+                if (daftar.isEmpty()) R.string.status_daftar_kosong else R.string.hasil_kosong
+            )
             binding.txtStatus.visibility = if (adaMenu) View.GONE else View.VISIBLE
+
         } catch (error: JSONException) {
             Log.e(TAG, "Struktur respons API tidak sesuai", error)
             tampilkanGagal(binding, getString(R.string.status_gagal_format))
@@ -112,7 +164,10 @@ class DaftarKulinerFragment : Fragment() {
         }
     }
 
-    private fun tampilkanGagal(binding: FragmentDaftarKulinerBinding, pesan: String) {
+    private fun tampilkanGagal(
+        binding: FragmentDaftarKulinerBinding,
+        pesan: String
+    ) {
         binding.progressMemuat.visibility = View.GONE
         binding.txtStatus.text = pesan
         binding.txtStatus.visibility = View.VISIBLE
@@ -128,6 +183,7 @@ class DaftarKulinerFragment : Fragment() {
     }
 
     private companion object {
+        const val BATAS_HARGA = 15000
         const val TAG = "DaftarKuliner"
         const val URL_API = "http://10.0.2.2/jajan_kampus_ubaya/get_kuliner.php"
     }
