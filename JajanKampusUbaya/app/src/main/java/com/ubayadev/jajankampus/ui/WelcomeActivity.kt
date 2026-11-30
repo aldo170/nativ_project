@@ -3,6 +3,7 @@ package com.ubayadev.jajankampus.ui
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat.startActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.ubayadev.jajankampus.databinding.ActivityWelcomeBinding
