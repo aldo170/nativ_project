@@ -1,6 +1,7 @@
 package com.ubayadev.jajankampus.ui
 
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -24,6 +25,15 @@ class MainActivity : AppCompatActivity() {
             supportFragmentManager.beginTransaction()
                 .replace(R.id.fragment_container, DaftarKulinerFragment())
                 .commit()
+        }
+
+        binding.btnBeranda.setOnClickListener {
+            startActivity(Intent(this, WelcomeActivity::class.java))
+            finish()
+        }
+
+        binding.btnMenu.setOnClickListener {
+            supportFragmentManager.popBackStack()
         }
     }
 
