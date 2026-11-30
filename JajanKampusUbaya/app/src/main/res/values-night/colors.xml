@@ -1,0 +1,10 @@
+<resources>
+    <color name="jajan_primary">#FFB59B</color>
+    <color name="jajan_on_primary">#54200F</color>
+    <color name="jajan_surface">#1D1916</color>
+    <color name="jajan_on_surface">#F5E8DD</color>
+    <color name="jajan_secondary">#ADD3AF</color>
+    <color name="jajan_muted">#D5C1B5</color>
+    <color name="jajan_card">#29231F</color>
+    <color name="jajan_outline">#58483E</color>
+</resources>

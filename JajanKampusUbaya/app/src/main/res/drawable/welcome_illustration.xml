@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="133dp"
+    android:viewportWidth="240"
+    android:viewportHeight="160">
+    <path
+        android:fillColor="@color/jajan_surface"
+        android:pathData="M0,0h240v160h-240z" />
+    <path
+        android:fillColor="@color/jajan_card"
+        android:strokeColor="@color/jajan_primary"
+        android:strokeWidth="5"
+        android:pathData="M120,22a58,58 0,1 0,0 116a58,58 0,1 0,0 -116" />
+    <path
+        android:fillColor="@color/jajan_secondary"
+        android:pathData="M120,49a31,31 0,1 0,0 62a31,31 0,1 0,0 -62" />
+    <path
+        android:fillColor="@color/jajan_primary"
+        android:pathData="M31,28h7v47h-7z M42,28h7v47h-7z M53,28h7v47h-7z M31,69h29v7h-29z M42,75h7v59h-7z" />
+    <path
+        android:fillColor="@color/jajan_primary"
+        android:pathData="M203,29c-18,0 -21,26 -21,43c0,9 5,15 12,17v45h8v-105z" />
+</vector>
