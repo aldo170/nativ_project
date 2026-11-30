@@ -35,7 +35,7 @@
 
         <EditText
             android:id="@+id/input_kata_kunci"
-            android:enabled="false"
+            android:enabled="true"
             android:minHeight="48dp"
             android:importantForAutofill="no"
             android:layout_width="match_parent"
@@ -75,21 +75,21 @@
 
             <RadioButton
                 android:id="@+id/radio_semua"
-                android:enabled="false"
+                android:enabled="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/semua" />
 
             <RadioButton
                 android:id="@+id/radio_sampai_15000"
-                android:enabled="false"
+                android:enabled="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/sampai_15000" />
 
             <RadioButton
                 android:id="@+id/radio_di_atas_15000"
-                android:enabled="false"
+                android:enabled="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/di_atas_15000" />
@@ -98,7 +98,7 @@
 
         <CheckBox
             android:id="@+id/check_bungkus"
-            android:enabled="false"
+            android:enabled="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
