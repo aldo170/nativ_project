@@ -35,6 +35,48 @@ class FilterKulinerFragment : Fragment() {
         binding.btnTerapkan.setOnClickListener {
             utama.terapkanKategori(binding.spinnerKategori.selectedItemPosition)
         }
+
         binding.btnReset.setOnClickListener { utama.terapkanKategori(0) }
+        // Mengambil filter yang tersimpan
+        val prefs = requireActivity().getSharedPreferences(
+            requireActivity().packageName,
+            android.content.Context.MODE_PRIVATE
+        )
+
+        binding.inputKataKunci.setText(
+            prefs.getString("kata_kunci", "")
+        )
+
+        binding.spinnerKategori.setSelection(utama.indeksKategori())
+
+        when (prefs.getString("filter_harga", "semua")) {
+            "sampai" -> binding.radioHarga.check(R.id.radio_sampai_15000)
+            "atas" -> binding.radioHarga.check(R.id.radio_di_atas_15000)
+            else -> binding.radioHarga.check(R.id.radio_semua)
+        }
+
+        binding.checkBungkus.isChecked =
+            prefs.getBoolean("filter_bungkus", false)
+
+        binding.btnTerapkan.setOnClickListener {
+
+            val harga = when (binding.radioHarga.checkedRadioButtonId) {
+                R.id.radio_sampai_15000 -> "sampai"
+                R.id.radio_di_atas_15000 -> "atas"
+                else -> "semua"
+            }
+
+            utama.simpanFilter(
+                binding.inputKataKunci.text.toString().trim(),
+                binding.spinnerKategori.selectedItemPosition,
+                harga,
+                binding.checkBungkus.isChecked
+            )
+        }
+
+        binding.btnReset.setOnClickListener {
+            utama.simpanFilter("", 0, "semua", false)
+        }
     }
 }
+

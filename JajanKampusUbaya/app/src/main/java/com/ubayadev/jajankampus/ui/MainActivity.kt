@@ -44,7 +44,6 @@ class MainActivity : AppCompatActivity() {
             .commit()
     }
 
-    // Antarmuka penyimpanan kategori yang dipakai Fragment milik B.
     fun indeksKategori(): Int {
         val pilihan = getSharedPreferences(packageName, Context.MODE_PRIVATE)
         val indeks = pilihan.getInt(KUNCI_KATEGORI, 0)
@@ -57,8 +56,19 @@ class MainActivity : AppCompatActivity() {
             .edit().putInt(KUNCI_KATEGORI, indeks).apply()
         supportFragmentManager.popBackStack()
     }
+    fun simpanFilter(kata: String, kategori: Int, harga: String, bungkus: Boolean) {
+        getSharedPreferences(packageName, Context.MODE_PRIVATE)
+            .edit()
+            .putString("kata_kunci", kata)
+            .putInt("filter_kategori", kategori)
+            .putString("filter_harga", harga)
+            .putBoolean("filter_bungkus", bungkus)
+            .apply()
+        supportFragmentManager.popBackStack()
+    }
 
     private companion object {
         const val KUNCI_KATEGORI = "filter_kategori"
     }
+
 }
